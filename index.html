@@ -97,6 +97,7 @@
     .team-bio-button:hover{background:var(--pale);border-color:var(--blue)}
     .team-dialog{width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:clamp(22px,5vw,34px);overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
     .team-dialog::backdrop{background:rgba(7,26,45,.63);backdrop-filter:blur(3px)}
+    .team-dialog-photo{display:block;width:auto;height:clamp(138px,24vw,184px);max-width:100%;object-fit:contain;border-radius:14px;margin:0 auto 20px}
     .team-dialog h3{margin:0;color:var(--navy);font-size:1.65rem;line-height:1.2}
     .team-dialog .team-role{margin-top:5px}
     .team-dialog p:not(.team-role){margin:16px 0;color:var(--muted);font-size:1rem}
@@ -250,6 +251,7 @@
         </div>
 
         <dialog class="team-dialog" id="bio-jadon" aria-labelledby="bio-jadon-title">
+          <img class="team-dialog-photo" src="team-photos/jadon.jpg" alt="Jadon enjoying time with his son Joey" width="1320" height="952">
           <h3 id="bio-jadon-title">Jadon</h3>
           <p class="team-role">CEO &amp; Director of Services</p>
           <p>With 12 years of experience in the field, Jadon has dedicated his career to supporting individuals and families. His background includes working as a Direct Support Professional, Independent Living Skills coach, Applied Behavior Analysis coach for children, and Supported Living Services instructor, along with more than six years of management experience.</p>
@@ -258,6 +260,7 @@
           <form method="dialog"><button class="team-bio-button" type="submit" autofocus>Close</button></form>
         </dialog>
         <dialog class="team-dialog" id="bio-ivan" aria-labelledby="bio-ivan-title">
+          <img class="team-dialog-photo" src="team-photos/ivan.jpg" alt="Ivan" width="764" height="922">
           <h3 id="bio-ivan-title">Ivan</h3>
           <p class="team-role">Support Professional &amp; Manager</p>
           <p>Ivan brings four years of experience in the field and a passion for helping individuals develop confidence, build meaningful skills, and achieve greater independence. As a Support Professional and Manager, he is committed to providing thoughtful, consistent support that respects each participant's unique strengths and goals.</p>
@@ -266,6 +269,7 @@
           <form method="dialog"><button class="team-bio-button" type="submit" autofocus>Close</button></form>
         </dialog>
         <dialog class="team-dialog" id="bio-kalisse" aria-labelledby="bio-kalisse-title">
+          <img class="team-dialog-photo" src="team-photos/kalisse.jpg" alt="Kalisse" width="1320" height="1392">
           <h3 id="bio-kalisse-title">Kalisse</h3>
           <p class="team-role">Payroll Department</p>
           <p>Kalisse brings five years of experience supporting adults with mental health needs and a genuine passion for helping others. She is currently pursuing her master's degree and brings dedication, compassion, and attention to detail to her role in the payroll department.</p>
@@ -329,7 +333,7 @@
     document.querySelectorAll('[data-team-bio]').forEach(function(button){
       button.addEventListener('click',function(){
         var dialog=document.getElementById(button.dataset.teamBio);
-        if(dialog && !dialog.open) dialog.showModal();
+        if(dialog && !dialog.open){dialog.showModal();dialog.scrollTop=0;}
       });
     });
     document.querySelectorAll('.team-dialog').forEach(function(dialog){
