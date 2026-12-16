@@ -81,6 +81,29 @@
     .service-card h3{margin:42px 0 12px;color:var(--navy);font-size:1.35rem;line-height:1.2}
     .service-card p{margin:0;color:var(--muted);font-size:.94rem}
     .service-card a{position:absolute;inset:0;border-radius:inherit;text-indent:-9999px}
+    .team{padding:42px 0 36px;scroll-margin-top:100px;border-bottom:1px solid var(--line)}
+    .team .section-heading{margin-bottom:24px}
+    .team .section-heading h2{font-size:clamp(1.9rem,3.3vw,2.7rem)}
+    .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .team-card{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;padding:24px 16px 19px;border:1px solid var(--line);border-radius:20px;background:var(--white);box-shadow:0 8px 24px rgba(16,45,79,.055)}
+    .team-portrait{width:154px;height:auto;max-width:100%;aspect-ratio:1;display:block;object-fit:cover;border-radius:16px;background:var(--pale)}
+    .team-portrait.jadon{object-position:left center}
+    .team-portrait.ivan{object-position:center 12%}
+    .team-portrait.kalisse{object-position:center 25%}
+    .team-card h3{margin:14px 0 2px;color:var(--navy);font-size:1.2rem;line-height:1.2}
+    .team-role{margin:0;color:var(--blue);font-size:.91rem;font-weight:700;line-height:1.35}
+    .team-experience{margin:8px 0 10px;color:var(--muted);font-size:.88rem;line-height:1.35}
+    .team-bio-button{margin-top:auto;min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--blue);font:inherit;font-size:.88rem;font-weight:800;cursor:pointer}
+    .team-bio-button:hover{background:var(--pale);border-color:var(--blue)}
+    .team-dialog{width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:clamp(22px,5vw,34px);overflow:auto;border:1px solid var(--line);border-radius:24px;background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
+    .team-dialog::backdrop{background:rgba(7,26,45,.63);backdrop-filter:blur(3px)}
+    .team-dialog h3{margin:0;color:var(--navy);font-size:1.65rem;line-height:1.2}
+    .team-dialog .team-role{margin-top:5px}
+    .team-dialog p:not(.team-role){margin:16px 0;color:var(--muted);font-size:1rem}
+    .team-dialog form{display:flex;justify-content:flex-end;margin-top:20px}
+    .team-dialog .team-bio-button{padding-inline:24px}
+    @media(max-width:760px){.team{padding:30px 0 28px;scroll-margin-top:12px}.team-grid{gap:9px}.team-card{padding:10px 8px;border-radius:14px}.team-portrait{width:100%;border-radius:9px}.team-card h3{font-size:1rem;margin-top:10px}.team-role,.team-experience{font-size:.84rem}.team-experience{margin:6px 0 8px}.team-bio-button{font-size:.84rem;padding:5px 9px}}
+    @media(max-width:380px){.team-grid{gap:6px}.team-card{padding:8px 5px}.team-role,.team-experience{font-size:.8rem}.team-bio-button{padding-inline:7px}}
     .moments{padding:44px 0}
     .moments-header{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
     .moments-header .section-heading{margin-bottom:0}
@@ -128,7 +151,7 @@
         <span class="brand-name">Empowerment Support Solutions, LLC<span>Person-centered support</span></span>
       </a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">Our Approach</a><a href="#services">Services</a><a href="#community">Community</a><a href="#contact">Contact</a>
+        <a href="#about">Our Approach</a><a href="#services">Services</a><a href="#team">Team</a><a href="#community">Community</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <a class="nav-button" href="careers/careers.html?_ts=1">Careers</a>
@@ -199,6 +222,60 @@
       </div>
     </section>
 
+    <section id="team" class="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="team-title">Meet the Team</h2><p>Meet the people behind Empowerment Support Solutions, LLC and our commitment to making a meaningful difference.</p></div>
+        <div class="team-grid">
+          <article class="team-card">
+            <img class="team-portrait jadon" src="team-photos/jadon.jpg" alt="Jadon enjoying time with his son Joey" loading="lazy" width="1320" height="952">
+            <h3>Jadon</h3>
+            <p class="team-role">CEO &amp; Director of Services</p>
+            <p class="team-experience">12 years of experience</p>
+            <button class="team-bio-button" type="button" data-team-bio="bio-jadon" aria-haspopup="dialog" aria-controls="bio-jadon" aria-label="Read Jadon's bio">Read bio</button>
+          </article>
+          <article class="team-card">
+            <img class="team-portrait ivan" src="team-photos/ivan.jpg" alt="Ivan" loading="lazy" width="764" height="922">
+            <h3>Ivan</h3>
+            <p class="team-role">Support Professional &amp; Manager</p>
+            <p class="team-experience">4 years of experience</p>
+            <button class="team-bio-button" type="button" data-team-bio="bio-ivan" aria-haspopup="dialog" aria-controls="bio-ivan" aria-label="Read Ivan's bio">Read bio</button>
+          </article>
+          <article class="team-card">
+            <img class="team-portrait kalisse" src="team-photos/kalisse.jpg" alt="Kalisse" loading="lazy" width="1320" height="1392">
+            <h3>Kalisse</h3>
+            <p class="team-role">Payroll Department</p>
+            <p class="team-experience">5 years of experience</p>
+            <button class="team-bio-button" type="button" data-team-bio="bio-kalisse" aria-haspopup="dialog" aria-controls="bio-kalisse" aria-label="Read Kalisse's bio">Read bio</button>
+          </article>
+        </div>
+
+        <dialog class="team-dialog" id="bio-jadon" aria-labelledby="bio-jadon-title">
+          <h3 id="bio-jadon-title">Jadon</h3>
+          <p class="team-role">CEO &amp; Director of Services</p>
+          <p>With 12 years of experience in the field, Jadon has dedicated his career to supporting individuals and families. His background includes working as a Direct Support Professional, Independent Living Skills coach, Applied Behavior Analysis coach for children, and Supported Living Services instructor, along with more than six years of management experience.</p>
+          <p>He founded Empowerment Support Solutions, LLC to pursue his dream of becoming a vendored service provider and to create meaningful opportunities for individuals and families in his community. His vision is to help every participant build independence, feel empowered to make their own choices, and live a fulfilling life on their own terms.</p>
+          <p>Outside of work, Jadon's greatest pride and joy is being a father to his son, Joey, who is three years old. He loves giving back to his community, exploring all things technology, developing software, and discovering new foods. He has a genuine appreciation for food and the creativity and culture behind it.</p>
+          <form method="dialog"><button class="team-bio-button" type="submit" autofocus>Close</button></form>
+        </dialog>
+        <dialog class="team-dialog" id="bio-ivan" aria-labelledby="bio-ivan-title">
+          <h3 id="bio-ivan-title">Ivan</h3>
+          <p class="team-role">Support Professional &amp; Manager</p>
+          <p>Ivan brings four years of experience in the field and a passion for helping individuals develop confidence, build meaningful skills, and achieve greater independence. As a Support Professional and Manager, he is committed to providing thoughtful, consistent support that respects each participant's unique strengths and goals.</p>
+          <p>He is currently studying to pursue his dream of becoming a Board Certified Behavior Analyst (BCBA). His goal is to continue growing professionally and use his knowledge to provide the highest quality of support to the individuals and families he serves.</p>
+          <p>Outside of work and school, Ivan enjoys playing basketball, going to the gym, and spending time on the golf course.</p>
+          <form method="dialog"><button class="team-bio-button" type="submit" autofocus>Close</button></form>
+        </dialog>
+        <dialog class="team-dialog" id="bio-kalisse" aria-labelledby="bio-kalisse-title">
+          <h3 id="bio-kalisse-title">Kalisse</h3>
+          <p class="team-role">Payroll Department</p>
+          <p>Kalisse brings five years of experience supporting adults with mental health needs and a genuine passion for helping others. She is currently pursuing her master's degree and brings dedication, compassion, and attention to detail to her role in the payroll department.</p>
+          <p>Her goal is to grow alongside Empowerment Support Solutions, LLC and contribute to a team that delivers truly individualized services centered on the needs, preferences, and aspirations of each participant. She believes that a strong foundation behind the scenes helps our team provide the dependable support our participants deserve.</p>
+          <p>In her free time, Kalisse enjoys spending quality time with her family, binge watching her favorite shows, cooking, and expressing her creativity through makeup.</p>
+          <form method="dialog"><button class="team-bio-button" type="submit" autofocus>Close</button></form>
+        </dialog>
+      </div>
+    </section>
+
     <section id="community" class="moments">
       <div class="container">
         <div class="moments-header">
@@ -249,6 +326,19 @@
     document.getElementById('btn-en').addEventListener('click',function(){setLang('en')});
     document.getElementById('btn-es').addEventListener('click',function(){setLang('es')});
     (function(){var script=document.createElement('script');script.src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';document.head.appendChild(script)})();
+    document.querySelectorAll('[data-team-bio]').forEach(function(button){
+      button.addEventListener('click',function(){
+        var dialog=document.getElementById(button.dataset.teamBio);
+        if(dialog && !dialog.open) dialog.showModal();
+      });
+    });
+    document.querySelectorAll('.team-dialog').forEach(function(dialog){
+      dialog.addEventListener('click',function(event){
+        if(event.target!==dialog) return;
+        var box=dialog.getBoundingClientRect();
+        if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close();
+      });
+    });
     var modified=new Date(document.lastModified);document.getElementById('lu-text').textContent=modified.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
   </script>
 </body>
